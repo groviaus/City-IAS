@@ -110,7 +110,6 @@ function GlobalRegistrationDialog({
 
   const courseOptions = [
     "Coaching Program",
-    "Foundation Batch for 12th Pass",
   ];
 
   // Course prices configuration
@@ -122,7 +121,10 @@ function GlobalRegistrationDialog({
   // Update course when selectedCourse prop changes
   useEffect(() => {
     if (selectedCourse) {
-      setFormData((prev) => ({ ...prev, course: selectedCourse }));
+      const validCourse = courseOptions.includes(selectedCourse)
+        ? selectedCourse
+        : courseOptions[0] || "";
+      setFormData((prev) => ({ ...prev, course: validCourse }));
     }
   }, [selectedCourse]);
 
