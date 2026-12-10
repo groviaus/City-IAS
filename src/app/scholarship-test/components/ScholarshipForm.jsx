@@ -15,13 +15,9 @@ import {
 } from "lucide-react";
 
 /**
- * Frontend-only Google Sheets integration:
- * Set NEXT_PUBLIC_SCHOLARSHIP_SHEET_URL in `.env` (or paste your Google Apps Script
- * Web App URL below). On submit, a POST FormData payload is sent with keys:
- * email, name, mobile, testMode, testCentre, referenceId, submittedAt, programme.
+ * Registrations are submitted to `/api/scholarship-register`, which keeps
+ * `SCHOLARSHIP_SHEET_URL` private on the server.
  */
-const GOOGLE_SHEET_WEB_APP_URL =
-  process.env.NEXT_PUBLIC_SCHOLARSHIP_SHEET_URL || "";
 
 const TEST_CENTRES = [
   {
@@ -319,17 +315,17 @@ export default function ScholarshipForm({
     };
 
     try {
-      if (GOOGLE_SHEET_WEB_APP_URL) {
-        const formBody = new URLSearchParams();
-        Object.entries(payload).forEach(([key, val]) => {
-          formBody.append(key, String(val));
-        });
+      const res = await fetch("/api/scholarship-register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
-        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: formBody,
-        });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || "Submission failed");
       }
 
       if (typeof window !== "undefined") {
