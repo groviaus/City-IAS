@@ -320,9 +320,9 @@ export default function ScholarshipForm({
 
     try {
       if (GOOGLE_SHEET_WEB_APP_URL) {
-        const formBody = new FormData();
+        const formBody = new URLSearchParams();
         Object.entries(payload).forEach(([key, val]) => {
-          formBody.append(key, val);
+          formBody.append(key, String(val));
         });
 
         await fetch(GOOGLE_SHEET_WEB_APP_URL, {
