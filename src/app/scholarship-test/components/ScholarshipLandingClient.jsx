@@ -788,18 +788,38 @@ export default function ScholarshipLandingClient() {
               </h2>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-1">
                 <a
-                  href="tel:+918630703335"
-                  className="flex min-h-[48px] items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b863]/50 hover:bg-white/10"
+                  href="tel:+919654034293"
+                  className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b863]/50 hover:bg-white/10"
                 >
-                  <Phone
-                    className="h-4 w-4 shrink-0 text-[#f7b863]"
-                    aria-hidden="true"
-                  />
-                  <span>+91 86307 03335</span>
+                  <span className="flex items-center gap-3">
+                    <Phone
+                      className="h-4 w-4 shrink-0 text-[#f7b863]"
+                      aria-hidden="true"
+                    />
+                    <span>+91 96540 34293</span>
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#f7b863]">
+                    Lukmaan IAS
+                  </span>
+                </a>
+                <a
+                  href="tel:+918630703335"
+                  className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b863]/50 hover:bg-white/10"
+                >
+                  <span className="flex items-center gap-3">
+                    <Phone
+                      className="h-4 w-4 shrink-0 text-[#f7b863]"
+                      aria-hidden="true"
+                    />
+                    <span>+91 86307 03335</span>
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    City IAS
+                  </span>
                 </a>
                 <a
                   href="mailto:cityiasacademy.aligarh@gmail.com"
-                  className="flex min-h-[48px] min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b863]/50 hover:bg-white/10"
+                  className="flex min-h-[48px] min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b863]/50 hover:bg-white/10 sm:col-span-2 md:col-span-1"
                 >
                   <Mail
                     className="h-4 w-4 shrink-0 text-[#f7b863]"
