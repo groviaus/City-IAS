@@ -819,9 +819,7 @@ export default function RootLayout({ children }) {
         />
 
         <RegistrationDialogProvider>
-          <LayoutWrapper>
-            <main>{children}</main>
-          </LayoutWrapper>
+          <LayoutWrapper>{children}</LayoutWrapper>
           <AutoRegistrationPopup />
           {/* <TestRegistrationButton /> */}
         </RegistrationDialogProvider>

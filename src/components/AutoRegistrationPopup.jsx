@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useRegistrationDialog } from "./GlobalRegistrationDialog";
 
 export default function AutoRegistrationPopup() {
+  const pathname = usePathname();
   const { openDialog } = useRegistrationDialog();
 
   useEffect(() => {
+    if (
+      pathname.startsWith("/admin") ||
+      pathname.startsWith("/scholarship-test")
+    ) {
+      return;
+    }
+
     // Check if user has already seen the popup in this session
     const hasSeenPopup = sessionStorage.getItem("registrationPopupShown");
 
@@ -19,7 +27,7 @@ export default function AutoRegistrationPopup() {
 
       return () => clearTimeout(timer);
     }
-  }, [openDialog]);
+  }, [openDialog, pathname]);
 
   return null; // This component doesn't render anything visible
 }

@@ -6,9 +6,10 @@ import Footer from "@/app/home/Footer/page";
 
 export default function LayoutWrapper({ children }) {
   const pathname = usePathname();
-  const isAdminPage = pathname.startsWith("/admin");
+  const isStandalonePage =
+    pathname.startsWith("/admin") || pathname.startsWith("/scholarship-test");
 
-  if (isAdminPage) {
+  if (isStandalonePage) {
     return <>{children}</>;
   }
 

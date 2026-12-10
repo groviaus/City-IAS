@@ -1,0 +1,243 @@
+/* Scoped styles for the Lukmaan IAS x City IAS Academy Scholarship Landing Page */
+
+:root {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+.scholarship-root {
+  --sch-navy: #0f1f38;
+  --sch-navy-mid: #162b4d;
+  --sch-navy-deep: #091426;
+  --sch-cream: #fbf8f1;
+  --sch-cream-alt: #f3ecdd;
+  --sch-amber: #e58d24;
+  --sch-amber-hover: #d17a14;
+  --sch-amber-ink: #8f4700;
+  --sch-ink: #0f1f38;
+  --sch-ink-muted: #42526b;
+  --sch-border: #dfd5c2;
+  --sch-error: #c5221f;
+  --sch-error-bg: #fdecec;
+  --sch-valid: #137333;
+
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  color: var(--sch-ink);
+  background-color: var(--sch-cream);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  accent-color: var(--sch-navy);
+}
+
+.scholarship-root :where(h1, h2, h3) {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.scholarship-root :where(p, li) {
+  text-wrap: pretty;
+}
+
+.scholarship-root :where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+/* Visually hidden utility (stays accessible to screen readers; reveals on focus) */
+.sch-visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.sch-skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--sch-navy);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  outline: 3px solid var(--sch-amber);
+  outline-offset: 2px;
+}
+
+/* Focus-visible indicators */
+.scholarship-root :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--sch-navy);
+  outline-offset: 2px;
+}
+
+.scholarship-root .sch-dark-surface :where(a, button):focus-visible {
+  outline: 3px solid #f7b863;
+  outline-offset: 2px;
+}
+
+/* Form controls: prevent iOS zoom (>= 1rem) and meet >= 48px touch target */
+.sch-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  border-radius: 0.625rem;
+  border: 1.5px solid #726a5c;
+  background-color: #ffffff;
+  color: var(--sch-ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sch-input::placeholder {
+  color: #6b7280;
+}
+
+/* Post-interaction validation via :user-invalid / :user-valid + fallback classes */
+.sch-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--sch-error);
+  background-color: var(--sch-error-bg);
+}
+
+.sch-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--sch-valid);
+}
+
+/* Radio card targets (>= 48px height for touch usability) */
+.sch-radio-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 48px;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.625rem;
+  border: 1.5px solid #c9bfae;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sch-radio-card:hover {
+  border-color: var(--sch-navy);
+  background-color: #f8f4ea;
+}
+
+.sch-radio-card:has(input[type="radio"]:checked) {
+  border-color: var(--sch-navy);
+  background-color: #eef3fa;
+  box-shadow: inset 0 0 0 1px var(--sch-navy);
+}
+
+.sch-radio-card:has(input[type="radio"]:focus-visible) {
+  outline: 3px solid var(--sch-navy);
+  outline-offset: 2px;
+}
+
+.sch-radio-input {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--sch-navy);
+  cursor: pointer;
+}
+
+/* Progressive enhancement fallback when accent-color is unsupported */
+@supports not (accent-color: #0f1f38) {
+  .sch-radio-input {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .sch-radio-label-text {
+    position: relative;
+    padding-inline-start: 1.75rem;
+  }
+
+  .sch-radio-label-text::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: 9999px;
+    border: 2px solid #726a5c;
+    background-color: #ffffff;
+  }
+
+  .sch-radio-input:checked + .sch-radio-label-text::before {
+    border-color: var(--sch-navy);
+    box-shadow: inset 0 0 0 4px #ffffff;
+    background-color: var(--sch-navy);
+  }
+}
+
+/* Container queries for adaptive cards */
+.sch-card-grid {
+  container: sch-cards / inline-size;
+}
+
+@container sch-cards (inline-size > 38rem) {
+  .sch-centre-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sticky mobile bar with safe-area support */
+.sch-mobile-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Subtle dot pattern for editorial hero backdrop */
+.sch-hero-pattern {
+  background-image: radial-gradient(rgba(229, 141, 36, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Entrance polish only when user has no reduced motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  .sch-cta-lift {
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .sch-cta-lift:hover {
+    transform: translateY(-1px);
+  }
+  .sch-cta-lift:active {
+    transform: translateY(0);
+  }
+}
+
+/* Forced colors mode support */
+@media (forced-colors: active) {
+  .sch-radio-card,
+  .sch-input,
+  .sch-card-surface {
+    border: 1px solid CanvasText;
+  }
+  .sch-radio-card:has(input[type="radio"]:checked) {
+    border: 2px solid Highlight;
+  }
+}
