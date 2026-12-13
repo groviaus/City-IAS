@@ -10,6 +10,7 @@ export default function AutoRegistrationPopup() {
 
   useEffect(() => {
     if (
+      pathname === "/" ||
       pathname.startsWith("/admin") ||
       pathname.startsWith("/scholarship-test")
     ) {
