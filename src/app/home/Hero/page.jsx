@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Target, Play, CheckCircle } from "lucide-react";
@@ -16,6 +17,7 @@ import {
 import { useRegistrationDialog } from "@/components/GlobalRegistrationDialog";
 
 export default function Hero() {
+  const router = useRouter();
   const { openDialog } = useRegistrationDialog();
   const [entranceFee, setEntranceFee] = useState(100);
 
@@ -164,7 +166,8 @@ export default function Hero() {
               <motion.div {...scaleOnHover}>
                 <Button
                   size="lg"
-                  onClick={() => openDialog()}
+                  // TEMP: redirect to /scholarship-test
+                  onClick={() => router.push("/scholarship-test")}
                   className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-lg px-8 shadow-lg w-full sm:w-auto"
                 >
                   <Target className="mr-2 h-5 w-5" />

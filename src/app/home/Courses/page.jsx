@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -18,6 +19,7 @@ import { useRegistrationDialog } from "@/components/GlobalRegistrationDialog";
 import CourseCard from "@/components/CourseCard";
 
 export default function Courses() {
+  const router = useRouter();
   const { openDialog } = useRegistrationDialog();
   const fallbackCourses = [
     {
@@ -87,9 +89,9 @@ export default function Courses() {
     };
   }, []);
 
-  // Handle course selection and open dialog
-  const handleCourseSelect = (courseTitle) => {
-    openDialog(courseTitle);
+  // TEMP: redirect course CTAs to /scholarship-test
+  const handleCourseSelect = () => {
+    router.push("/scholarship-test");
   };
 
   return (

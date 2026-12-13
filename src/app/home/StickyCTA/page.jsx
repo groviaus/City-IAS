@@ -3,10 +3,10 @@
 import { Button } from "@/components/ui/button";
 import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
-import { useRegistrationDialog } from "@/components/GlobalRegistrationDialog";
+import { useRouter } from "next/navigation";
 
 export default function StickyCTA() {
-  const { openDialog } = useRegistrationDialog();
+  const router = useRouter();
 
   return (
     <motion.div
@@ -27,7 +27,8 @@ export default function StickyCTA() {
       >
         <Button
           size="lg"
-          onClick={() => openDialog()}
+          // TEMP: redirect to /scholarship-test
+          onClick={() => router.push("/scholarship-test")}
           className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-2xl rounded-full px-6 drop-shadow-2xl"
         >
           <Phone className="mr-2 h-5 w-5" />

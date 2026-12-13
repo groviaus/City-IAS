@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Award, Phone, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Sheet,
   SheetContent,
@@ -17,6 +17,7 @@ import { useRegistrationDialog } from "@/components/GlobalRegistrationDialog";
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const isHomePage = pathname === "/" || pathname === "/home";
   const { openDialog } = useRegistrationDialog();
   const navItems = [
@@ -70,14 +71,13 @@ export default function Header() {
             </Link>
           </motion.div>
 
-          {/* Navigation Links - Only show on home page */}
-          {isHomePage && (
-            <nav
-              className="hidden md:flex items-center space-x-8"
-              role="navigation"
-              aria-label="Main navigation"
-            >
-              {navItems.map((item, index) => (
+          {/* Navigation Links */}
+          <nav
+            className="hidden md:flex items-center space-x-7"
+            aria-label="Main navigation"
+          >
+            {isHomePage &&
+              navItems.map((item, index) => (
                 <motion.div
                   key={item}
                   initial={{ opacity: 0, y: -20 }}
@@ -93,8 +93,16 @@ export default function Header() {
                   </button>
                 </motion.div>
               ))}
-            </nav>
-          )}
+            <Link
+              href="/scholarship-test"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-sm font-bold text-amber-900 ring-1 ring-amber-300 transition-colors hover:bg-amber-200"
+            >
+              <span>Scholarship Test</span>
+              <span className="rounded-full bg-amber-600 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                Free
+              </span>
+            </Link>
+          </nav>
 
           <div className="flex items-center space-x-4">
             <motion.a
@@ -114,7 +122,8 @@ export default function Header() {
 
             <Button
               size="sm"
-              onClick={() => openDialog()}
+              // TEMP: redirect to /scholarship-test
+              onClick={() => router.push("/scholarship-test")}
               className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:scale-105 transition-all duration-300
                 hidden sm:block"
             >
@@ -145,10 +154,26 @@ export default function Header() {
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="flex flex-col space-y-6">
+                <div className="flex flex-col space-y-4 px-5 pt-4">
+                  <Link
+                    href="/scholarship-test"
+                    onClick={() => {
+                      const closeButton = document.querySelector(
+                        '[data-slot="sheet-close"]'
+                      );
+                      if (closeButton) closeButton.click();
+                    }}
+                    className="flex items-center justify-between rounded-xl bg-amber-100 px-4 py-3 text-sm font-bold text-amber-950 ring-1 ring-amber-300 transition-colors hover:bg-amber-200"
+                  >
+                    <span>Scholarship Test</span>
+                    <span className="rounded-full bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                      30 Free Seats
+                    </span>
+                  </Link>
+
                   {/* Navigation Links - Only show on home page */}
                   {isHomePage && (
-                    <div className="space-y-4 px-5">
+                    <div className="space-y-2">
                       {navItems.map((item, index) => (
                         <motion.div
                           key={item}

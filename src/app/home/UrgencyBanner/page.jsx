@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { NumberTicker } from "@/components/magicui/number-ticker";
@@ -8,6 +9,7 @@ import { fadeInUp, staggerContainer, scaleOnHover } from "@/lib/animations";
 import { useRegistrationDialog } from "@/components/GlobalRegistrationDialog";
 
 export default function UrgencyBanner() {
+  const router = useRouter();
   const { openDialog } = useRegistrationDialog();
   const [timeData, setTimeData] = useState([
     { value: 0, label: "Days Left" },
@@ -168,7 +170,8 @@ export default function UrgencyBanner() {
             <motion.div {...scaleOnHover}>
               <Button
                 className="bg-white text-red-600 hover:bg-gray-100 shadow-lg w-full sm:w-auto sm:ml-5 md:text-xl sm:py-6"
-                onClick={() => openDialog()}
+                // TEMP: redirect to /scholarship-test
+                onClick={() => router.push("/scholarship-test")}
               >
                 Apply Now
               </Button>
