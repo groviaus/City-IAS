@@ -376,8 +376,19 @@ export default function ScholarshipLandingClient() {
                       );
                     })}
                   </div>
+                  <button
+                  type="button"
+                  onClick={() =>
+                    window.open("https://drive.google.com/file/d/1Ztd-Fswk9I_5L_akiDu6ObbXkzUjwu8K/view", "_blank", "noopener,noreferrer")
+                  }
+                  className="sch-cta-lift inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#e58d24] px-5 py-3.5 text-base font-extrabold text-[#0c1b33] shadow-lg hover:bg-[#d17a14]"
+                >
+                  <span>Course Structure (Booklet)</span>
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </button>
                 </div>
               </div>
+              
 
               {/* Right 5 Columns: Focused 2-Step Registration Card */}
               <div
