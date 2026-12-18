@@ -275,7 +275,7 @@ export default function ScholarshipLandingClient() {
 
                 <div className="space-y-3.5">
                   <h1 className="text-[1.95rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.35rem]">
-                    30 Completely Free Seats for{" "}
+                    30 Completely Free* Seats for{" "}
                     <span className="text-[#f7b863]">GS Foundation</span>
                   </h1>
                   <p className="max-w-[54ch] text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -286,8 +286,13 @@ export default function ScholarshipLandingClient() {
                     <strong className="font-bold text-white">
                       Sunday, 10 January 2027
                     </strong>{" "}
-                    — the top 30 rank-holders study completely free.
+                    — the top 30 rank-holders study completely free*.
                   </p>
+                  <p className="max-w-[54ch] text-base leading-relaxed text-slate-200 sm:text-md">
+                   * Residential monthly charges and a security deposit apply <br />· Rank 31 onwards: fees apply <strong className="font-bold text-[#f7b863]">Offline Rs. 54,000/- | Online only Rs. 49,000/- </strong>
+                    
+                  </p>
+
                 </div>
 
                 {/* Single Unified Proof & Schedule Strip (Clean Typographic Grid, No Box Clutter) */}
