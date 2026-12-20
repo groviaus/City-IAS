@@ -24,6 +24,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import ScholarshipForm from "./ScholarshipForm";
+import SeminarSection from "./SeminarSection";
 
 const ROADMAP_STEPS = [
   {
@@ -471,6 +472,8 @@ export default function ScholarshipLandingClient() {
             </ol>
           </div>
         </section>
+
+        <SeminarSection />
 
         {/* SECTION 3: RESIDENTIAL COACHING SHOWCASE (REAL PHOTOS + CLEAN LIST) */}
         <section className="bg-[#faf7f0] py-12 sm:py-16">
