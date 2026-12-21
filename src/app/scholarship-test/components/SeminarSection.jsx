@@ -1,18 +1,21 @@
 import Image from "next/image";
 
+// Mobile: 1 column, har photo apne aspect ratio me
+// Tablet (sm): 2 columns, khadi photo 2 rows lekar tall dikhti hai
+// Laptop/Desktop (lg): 4 columns, rows width ke saath scale hoti hain (fixed height nahi)
 const photos = [
   { src: "/seminar/1.webp", alt: "Shawl presentation to guest", caption: null,
-    cls: "lg:col-start-1 lg:row-start-1 lg:row-span-2" },
+    cls: "aspect-[4/5] sm:aspect-auto sm:col-start-1 sm:row-start-1 sm:row-span-2 lg:col-start-1" },
   { src: "/seminar/2.webp", alt: "Welcome and introduction", caption: "Welcome and introduction",
-    cls: "lg:col-start-2 lg:col-span-2 lg:row-start-1" },
+    cls: "aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto lg:col-start-2 lg:col-span-2 lg:row-start-1" },
   { src: "/seminar/3.webp", alt: "Interview Guidance Programme results", caption: "Interview Guidance Programme results",
-    cls: "lg:col-start-4 lg:row-start-1" },
+    cls: "aspect-[4/3] lg:col-start-4 lg:row-start-1" },
   { src: "/seminar/4.webp", alt: "Guidance on UPSC preparation", caption: "Guidance on UPSC preparation",
-    cls: "lg:col-start-2 lg:row-start-2" },
+    cls: "aspect-[4/3] lg:col-start-2 lg:row-start-2" },
   { src: "/seminar/5.webp", alt: "Seminar address", caption: "Seminar address",
-    cls: "lg:col-start-3 lg:row-start-2" },
+    cls: "aspect-[4/3] lg:col-start-3 lg:row-start-2" },
   { src: "/seminar/6.webp", alt: "Interacting with aspirants", caption: "Interacting with aspirants",
-    cls: "lg:col-start-4 lg:row-start-2" },
+    cls: "aspect-[4/3] sm:col-span-2 sm:aspect-[16/9] lg:col-span-1 lg:aspect-[4/3] lg:col-start-4 lg:row-start-2" },
 ];
 
 const CONTAINER = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -27,7 +30,7 @@ export default function SeminarSection() {
           UPSC preparation &amp; GS Foundation at City IAS Academy
         </h2>
 
-        <div className="grid grid-cols-1 auto-rows-[240px] gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,200px)] lg:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {photos.map((p) => (
             <figure
               key={p.src}

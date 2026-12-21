@@ -90,7 +90,7 @@ function downloadTestCalendarEvent(record) {
     "DTEND;VALUE=DATE:20270111",
     "SUMMARY:Lukmaan IAS x City IAS Scholarship Test (RCA 2028-29)",
     `LOCATION:${record.testCentre} Offline Test Centre`,
-    `DESCRIPTION:Reference ID: ${record.referenceId}\\nCandidate: ${record.name}\\nMode: ${record.testMode}\\nAdmissions Open: 13 Jan 2027 | Batch Begins: 18 Jan 2027 at E-11 Ekta Nagar, Aligarh.`,
+    `DESCRIPTION:Reference ID: ${record.referenceId}\\nCandidate: ${record.name}\\nMode: ${record.testMode}\\nAdmissions Open: 20 Jan 2027 | Batch Begins: 23 Jan 2027 at E-11 Ekta Nagar, Aligarh.`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
@@ -310,7 +310,7 @@ export default function ScholarshipForm({
       testMode: values.testMode,
       testCentre: values.testCentre,
       programme: "Lukmaan IAS x City IAS Academy — RCA Programme 2028-29",
-      testDate: "10 January 2027 (Sunday)",
+      testDate: "17 January 2027 (Sunday)",
       submittedAt: new Date().toISOString(),
     };
 
@@ -425,7 +425,7 @@ export default function ScholarshipForm({
                   className="h-4 w-4 text-[#8f4700]"
                   aria-hidden="true"
                 />
-                10 Jan 2027 (Sun)
+                17 Jan 2027 (Sun)
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 py-2.5">
@@ -451,8 +451,8 @@ export default function ScholarshipForm({
 
           <div className="rounded-xl bg-[#eef3fa] px-4 py-3 text-xs leading-relaxed text-[#14294a]">
             <strong>Next Steps:</strong> Save your Reference ID. Admissions
-            open <strong>13 Jan 2027</strong> &amp; GS Foundation batch begins{" "}
-            <strong>18 Jan 2027</strong> at{" "}
+            open <strong>20 Jan 2027</strong> &amp; GS Foundation batch begins{" "}
+            <strong>23 Jan 2027</strong> at{" "}
             <strong>E-11 Ekta Nagar, Aligarh</strong>.
           </div>
 
@@ -504,7 +504,7 @@ export default function ScholarshipForm({
           Book Your Scholarship Seat
         </h2>
         <p className="mt-0.5 text-xs text-[#46556c] sm:text-sm">
-          Sunday, <strong className="text-[#0c1b33]">10 January 2027</strong> ·
+          Sunday, <strong className="text-[#0c1b33]">17 January 2027</strong> ·
           Top 30 study 100% free
         </p>
 
@@ -661,7 +661,7 @@ export default function ScholarshipForm({
                   Selected Test Slot
                 </p>
                 <p className="truncate text-sm font-extrabold text-[#0c1b33]">
-                  {values.testCentre} · Offline (10 Jan 2027)
+                  {values.testCentre} · Offline (17 Jan 2027)
                 </p>
               </div>
               <button

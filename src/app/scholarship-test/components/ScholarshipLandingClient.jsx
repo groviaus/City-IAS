@@ -29,21 +29,21 @@ import SeminarSection from "./SeminarSection";
 const ROADMAP_STEPS = [
   {
     step: "01",
-    date: "10 January 2027 · Sunday",
+    date: "17 January 2027 · Sunday",
     title: "Appear for Scholarship Test",
     description:
       "Take the offline OMR test at Aligarh, Delhi, or Lucknow. Top 30 rank-holders qualify for 100% free seats.",
   },
   {
     step: "02",
-    date: "13 January 2027",
+    date: "20 January 2027",
     title: "Admissions Commence",
     description:
       "Merit list release, free scholarship seat verification, and RCA hostel allotment.",
   },
   {
     step: "03",
-    date: "18 January 2027",
+    date: "23 January 2027",
     title: "GS Foundation Batch Begins",
     description:
       "Classes begin at City IAS Academy, E-11 Ekta Nagar, Aligarh for the 2028–29 UPSC cycle.",
@@ -140,11 +140,11 @@ const CENTRES = [
 const FAQS = [
   {
     q: "What is the Scholarship Test reward for top rank-holders?",
-    a: "The top 30 rank-holders in the 10 January 2027 Scholarship Test receive 30 completely FREE seats for the GS Foundation Programme under the Lukmaan IAS × City IAS Academy RCA Programme 2028–29.",
+    a: "The top 30 rank-holders in the 17 January 2027 Scholarship Test receive 30 completely FREE seats for the GS Foundation Programme under the Lukmaan IAS × City IAS Academy RCA Programme 2028–29.",
   },
   {
     q: "What is the mode and schedule of the Scholarship Test?",
-    a: "The Scholarship Test is conducted in Offline mode on Sunday, 10 January 2027. Admissions commence on 13 January 2027, and the GS Foundation batch begins on 18 January 2027.",
+    a: "The Scholarship Test is conducted in Offline mode on Sunday, 17 January 2027. Admissions commence on 20 January 2027, and the GS Foundation batch begins on 23 January 2027.",
   },
   {
     q: "Where are the offline test centres located?",
@@ -156,7 +156,7 @@ const FAQS = [
   },
   {
     q: "Is there any fee to apply for the Scholarship Test?",
-    a: "No. Registration for the 10 January 2027 Scholarship Test is completely free.",
+    a: "No. Registration for the 17 January 2027 Scholarship Test is completely free.",
   },
 ];
 
@@ -242,7 +242,7 @@ export default function ScholarshipLandingClient() {
                 className="h-3.5 w-3.5 text-[#f7b863]"
                 aria-hidden="true"
               />
-              Test: 10 Jan 2027
+              Test: 17 Jan 2027
             </span>
             <button
               type="button"
@@ -285,7 +285,7 @@ export default function ScholarshipLandingClient() {
                     </strong>{" "}
                     Appear for the offline Scholarship Test on{" "}
                     <strong className="font-bold text-white">
-                      Sunday, 10 January 2027
+                      Sunday, 17 January 2027
                     </strong>{" "}
                     — the top 30 rank-holders study completely free*.
                   </p>
@@ -303,7 +303,7 @@ export default function ScholarshipLandingClient() {
                       Test Date
                     </dt>
                     <dd className="mt-1 font-mono text-lg font-extrabold text-white sm:text-xl">
-                      10 Jan 2027
+                      17 Jan 2027
                     </dd>
                     <dd className="text-xs text-slate-300">Sunday · Offline</dd>
                   </div>
@@ -332,10 +332,10 @@ export default function ScholarshipLandingClient() {
                       Batch Begins
                     </dt>
                     <dd className="mt-1 font-mono text-lg font-extrabold text-white sm:text-xl">
-                      18 Jan 2027
+                      23 Jan 2027
                     </dd>
                     <dd className="text-xs text-slate-300">
-                      Admissions 13 Jan
+                      Admissions 20 Jan
                     </dd>
                   </div>
                 </dl>
@@ -624,12 +624,12 @@ export default function ScholarshipLandingClient() {
               </div>
               <div>
                 <span className="text-slate-300">Batch Begins: </span>
-                <strong className="text-white">18 January 2027</strong>
+                <strong className="text-white">23 January 2027</strong>
               </div>
               <div>
                 <span className="text-slate-300">Admission Via: </span>
                 <strong className="text-[#f7b863]">
-                  Scholarship Test (10 Jan 2027)
+                  Scholarship Test (17 Jan 2027)
                 </strong>
               </div>
             </div>
@@ -741,7 +741,7 @@ export default function ScholarshipLandingClient() {
             <div className="sch-dark-surface mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#0c1b33] p-6 text-white shadow-lg sm:flex-row sm:items-center sm:p-8">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-widest text-[#f7b863]">
-                  Sunday, 10 January 2027
+                  Sunday, 17 January 2027
                 </p>
                 <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">
                   Ready to Compete for 1 of 30 Free Seats?
@@ -899,7 +899,7 @@ export default function ScholarshipLandingClient() {
               Aligarh. All rights reserved.
             </p>
             <p className="font-mono text-slate-300">
-              Test: 10 Jan 2027 · Batch: 18 Jan 2027
+              Test: 17 Jan 2027 · Batch: 23 Jan 2027
             </p>
           </div>
         </div>
@@ -911,7 +911,7 @@ export default function ScholarshipLandingClient() {
           <div className="mx-auto flex max-w-md items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-xs font-extrabold text-[#f7b863]">
-                10 Jan 2027 · Offline Test
+                17 Jan 2027 · Offline Test
               </p>
               <p className="truncate text-xs text-slate-200">
                 30 Completely Free Seats
