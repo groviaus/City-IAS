@@ -36,13 +36,13 @@ export default function ScholarshipImagePopup() {
           Lukmaan IAS and City IAS Academy Scholarship Test — 30 Seats Completely Free
         </DialogTitle>
         <DialogDescription className="sr-only">
-          Scholarship Test on 10th January 2027 across Aligarh, Delhi, and Lucknow for GS Foundation RCA Programme 2028-29.
+          Scholarship Test on 17th January 2027 across Aligarh, Delhi, and Lucknow for GS Foundation RCA Programme 2028-29.
         </DialogDescription>
 
         {/* Compact Top Bar so Close button never covers poster text on mobile */}
         <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#0c1b33] px-3.5 py-2">
           <span className="truncate text-[11px] font-extrabold uppercase tracking-wider text-[#f7b863] sm:text-xs">
-            Scholarship Test · 10 Jan 2027
+            Scholarship Test · 17 Jan 2027
           </span>
           <button
             type="button"
@@ -61,7 +61,7 @@ export default function ScholarshipImagePopup() {
           className="block bg-white focus-visible:outline-3 focus-visible:outline-[#e58d24]"
         >
           <Image
-            src="/scholarship-popup.jpg"
+            src="/scholarship-popup-updated.avif"
             alt="Lukmaan IAS in association with City IAS Academy — Residential Coaching for UPSC at Aligarh. 30 seats completely free through Scholarship Test on 10th Jan 2027."
             width={1024}
             height={1024}
