@@ -24,6 +24,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import ScholarshipForm from "./ScholarshipForm";
+import UpscStrategySection from "./UpscStrategySection";
 import SeminarSection from "./SeminarSection";
 
 const ROADMAP_STEPS = [
@@ -412,7 +413,7 @@ export default function ScholarshipLandingClient() {
             </div>
           </div>
         </section>
-
+<UpscStrategySection /> 
         {/* SECTION 2: CONNECTED 3-STEP ADMISSION TIMELINE */}
         <section className="border-b border-[#e3dac7] bg-white py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
