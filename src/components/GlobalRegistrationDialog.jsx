@@ -109,7 +109,7 @@ function GlobalRegistrationDialog({
   const [applicationUpdateTrigger, setApplicationUpdateTrigger] = useState(0);
 
   const courseOptions = [
-    "Coaching Program",
+    "Coaching Program", 
   ];
 
   // Course prices configuration

@@ -123,7 +123,8 @@ export default function Header() {
             <Button
               size="sm"
               // TEMP: redirect to /scholarship-test
-              onClick={() => router.push("/scholarship-test")}
+              //onClick={() => router.push("/scholarship-test")}
+              onClick={() => openDialog()}
               className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:scale-105 transition-all duration-300
                 hidden sm:block"
             >
