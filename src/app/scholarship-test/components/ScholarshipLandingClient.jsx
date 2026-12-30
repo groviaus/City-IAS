@@ -383,6 +383,7 @@ export default function ScholarshipLandingClient() {
                       );
                     })}
                   </div>
+                  <div className="grid grid-cols-1 gap-3 w-full">
                   <button
                   type="button"
                   onClick={() =>
@@ -390,9 +391,20 @@ export default function ScholarshipLandingClient() {
                   }
                   className="sch-cta-lift inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#e58d24] px-5 py-3.5 text-base font-extrabold text-[#0c1b33] shadow-lg hover:bg-[#d17a14]"
                 >
-                  <span>Course Structure (Booklet)</span>
+                  <span>Course Booklet</span>
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.open("https://drive.google.com/file/d/1CBrjyWa4QLmSAZ-0L_Gc4W019fBTtfZU/view", "_blank", "noopener,noreferrer")
+                  }
+                  className="sch-cta-lift inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#e58d24] px-5 py-3.5 text-base font-extrabold text-[#0c1b33] shadow-lg hover:bg-[#d17a14]"
+                >
+                  <span>Sample Paper</span>
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+                </div>
                 </div>
               </div>
               
