@@ -40,6 +40,8 @@ const TEST_CENTRES = [
   },
 ];
 
+const MEDIUM_OPTIONS = ["English", "Hindi"];
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MOBILE_PATTERN = /^[6-9]\d{9}$/;
 
@@ -47,6 +49,9 @@ function validateStep1(values) {
   const errors = {};
   if (!values.testCentre) {
     errors.testCentre = "Please select your preferred test centre.";
+  }
+  if (!values.medium) {
+    errors.medium = "Please select your preferred medium of instruction.";
   }
   return errors;
 }
@@ -119,6 +124,7 @@ export default function ScholarshipForm({
   const mobileRef = useRef(null);
   const emailRef = useRef(null);
   const centreRef = useRef(null);
+  const mediumRef = useRef(null);
   const step2HeadingRef = useRef(null);
   const confirmationRef = useRef(null);
 
@@ -129,6 +135,7 @@ export default function ScholarshipForm({
     mobile: "",
     testMode: "Offline",
     testCentre: selectedCentre || "",
+    medium: "",
   });
 
   const [dirty, setDirty] = useState({});
@@ -140,23 +147,30 @@ export default function ScholarshipForm({
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
   const [submittedRecord, setSubmittedRecord] = useState(null);
 
-  // Sync external centre clicks and jump straight into Step 2
+  // Sync external centre clicks; only jump to Step 2 if medium is already chosen
   useEffect(() => {
     if (!selectedCentre) return;
     setValues((prev) => ({ ...prev, testCentre: selectedCentre }));
     setTouched((prev) => ({ ...prev, testCentre: true }));
 
     if (centreTriggerCount > 0 && !submittedRecord) {
-      setStep(2);
-      window.setTimeout(() => {
-        if (nameRef.current && !nameRef.current.value) {
-          nameRef.current.focus({ preventScroll: true });
-        } else {
-          step2HeadingRef.current?.focus({ preventScroll: true });
-        }
-      }, 360);
+      if (values.medium) {
+        setStep(2);
+        window.setTimeout(() => {
+          if (nameRef.current && !nameRef.current.value) {
+            nameRef.current.focus({ preventScroll: true });
+          } else {
+            step2HeadingRef.current?.focus({ preventScroll: true });
+          }
+        }, 360);
+      } else {
+        setStep(1);
+        window.setTimeout(() => {
+          mediumRef.current?.focus({ preventScroll: true });
+        }, 360);
+      }
     }
-  }, [selectedCentre, centreTriggerCount, submittedRecord, nameRef]);
+  }, [selectedCentre, centreTriggerCount, submittedRecord, values.medium, nameRef]);
 
   // Restore saved registration confirmation on reload
   useEffect(() => {
@@ -179,7 +193,7 @@ export default function ScholarshipForm({
   const allErrors = { ...step1Errors, ...step2Errors };
 
   const visibleError = (field) => {
-    const isStep1Field = field === "testCentre";
+    const isStep1Field = field === "testCentre" || field === "medium";
     const attempted = isStep1Field ? step1Attempted : step2Attempted;
     if (attempted || touched[field]) {
       return allErrors[field] || "";
@@ -232,7 +246,11 @@ export default function ScholarshipForm({
     if (Object.keys(errors).length > 0) {
       const firstMsg = Object.values(errors)[0];
       announce(firstMsg);
-      centreRef.current?.focus();
+      if (errors.testCentre) {
+        centreRef.current?.focus();
+      } else if (errors.medium) {
+        mediumRef.current?.focus();
+      }
       return;
     }
 
@@ -309,6 +327,7 @@ export default function ScholarshipForm({
       mobile: values.mobile.replace(/\D/g, ""),
       testMode: values.testMode,
       testCentre: values.testCentre,
+      medium: values.medium,
       programme: "Lukmaan IAS x City IAS Academy — RCA Programme 2028-29",
       testDate: "17 January 2027 (Sunday)",
       submittedAt: new Date().toISOString(),
@@ -364,6 +383,7 @@ export default function ScholarshipForm({
       mobile: "",
       testMode: "Offline",
       testCentre: selectedCentre || "",
+      medium: "",
     });
     setDirty({});
     setTouched({});
@@ -435,6 +455,14 @@ export default function ScholarshipForm({
                 {submittedRecord.testMode} · {submittedRecord.testCentre}
               </dd>
             </div>
+            {submittedRecord.medium && (
+              <div className="flex items-center justify-between gap-3 py-2.5">
+                <dt className="text-[#46556c]">Medium</dt>
+                <dd className="font-bold text-[#0c1b33]">
+                  {submittedRecord.medium}
+                </dd>
+              </div>
+            )}
             <div className="flex items-center justify-between gap-3 py-2.5">
               <dt className="text-[#46556c]">Mobile No.</dt>
               <dd className="font-mono font-semibold text-[#0c1b33]">
@@ -483,6 +511,7 @@ export default function ScholarshipForm({
   const nameError = visibleError("name");
   const mobileError = visibleError("mobile");
   const centreError = visibleError("testCentre");
+  const mediumError = visibleError("medium");
 
   return (
     <div className="sch-card-surface overflow-hidden rounded-2xl border border-white/15 bg-white shadow-[0_24px_60px_-15px_rgba(7,17,34,0.55)]">
@@ -629,6 +658,51 @@ export default function ScholarshipForm({
               )}
             </fieldset>
 
+            <fieldset
+              className="space-y-2"
+              aria-describedby={mediumError ? `${uid}-medium-error` : undefined}
+            >
+              <legend className="text-sm font-bold text-[#0c1b33]">
+                Medium of Instruction{" "}
+                <span className="text-[#c5221f]" aria-hidden="true">
+                  *
+                </span>
+              </legend>
+              <div className="grid grid-cols-2 gap-2.5">
+                {MEDIUM_OPTIONS.map((option, index) => (
+                  <label key={option} className="sch-radio-card">
+                    <input
+                      ref={index === 0 ? mediumRef : undefined}
+                      type="radio"
+                      name="medium"
+                      value={option}
+                      required
+                      checked={values.medium === option}
+                      onChange={(e) =>
+                        handleFieldChange("medium", e.target.value)
+                      }
+                      className="sch-radio-input"
+                    />
+                    <span className="sch-radio-label-text text-sm font-extrabold text-[#0c1b33]">
+                      {option}
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {mediumError && (
+                <p
+                  id={`${uid}-medium-error`}
+                  className="flex items-start gap-1.5 text-xs font-semibold text-[#c5221f]"
+                >
+                  <AlertCircle
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{mediumError}</span>
+                </p>
+              )}
+            </fieldset>
+
             <div className="flex items-center justify-between rounded-xl bg-[#faf7f0] px-3.5 py-2.5 text-xs text-[#46556c] ring-1 ring-[#ebe4d5]">
               <span className="font-semibold text-[#0c1b33]">
                 Test Mode: <strong>Offline (OMR)</strong>
@@ -661,7 +735,7 @@ export default function ScholarshipForm({
                   Selected Test Slot
                 </p>
                 <p className="truncate text-sm font-extrabold text-[#0c1b33]">
-                  {values.testCentre} · Offline (17 Jan 2027)
+                  {values.testCentre} · {values.medium} · Offline
                 </p>
               </div>
               <button

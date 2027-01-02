@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MOBILE_PATTERN = /^[6-9]\d{9}$/;
 const ALLOWED_CENTRES = new Set(["Aligarh", "Delhi", "Lucknow"]);
+const ALLOWED_MEDIA = new Set(["English", "Hindi"]);
 
 /**
  * POST /api/scholarship-register
@@ -17,6 +18,7 @@ export async function POST(request) {
     const email = String(body?.email || "").trim().toLowerCase();
     const testMode = String(body?.testMode || "Offline").trim();
     const testCentre = String(body?.testCentre || "").trim();
+    const medium = String(body?.medium || "").trim();
     const referenceId = String(body?.referenceId || "").trim();
     const programme = String(
       body?.programme ||
@@ -60,6 +62,16 @@ export async function POST(request) {
       );
     }
 
+    if (!ALLOWED_MEDIA.has(medium)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please select a valid medium of instruction.",
+        },
+        { status: 400 }
+      );
+    }
+
     const sheetUrl = process.env.SCHOLARSHIP_SHEET_URL;
     if (sheetUrl) {
       const formBody = new URLSearchParams({
@@ -70,6 +82,7 @@ export async function POST(request) {
         email,
         testMode,
         testCentre,
+        medium,
         programme,
         testDate,
       });
